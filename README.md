@@ -108,3 +108,47 @@ The Laravel framework is open-sourced software licensed under the [MIT license](
   messages, connection credentials, request bodies, headers, or personal data.
 - Check live services with curl http://localhost/health/live and
   curl http://localhost/health/ready after starting Sail.
+
+## Modular monolith
+
+Business capabilities belong under app/Modules/<ModuleName>, using the existing
+App\Modules\<ModuleName> namespace. Composer already maps App\ to app/; no
+custom loader, framework, or module auto-discovery is needed. The Example module
+exists only to prove autoloading and should be replaced by the first real module.
+
+Each module can use these layers (add classes only when needed):
+
+| Layer | Responsibility | Allowed dependencies |
+| --- | --- | --- |
+| Domain | Business rules, value objects and domain contracts | PHP and its own domain types; no Laravel, HTTP or persistence dependencies |
+| Application | Use cases and coordination | Its Domain and explicitly defined contracts |
+| Infrastructure | Database, Redis and external-service adapters | Its Application/Domain contracts and framework libraries |
+| Delivery | HTTP controllers, request validation and API resources | Its Application entry points and Laravel HTTP facilities |
+
+Dependencies point inward: Domain does not import Application, Infrastructure or
+Delivery; Application does not import Infrastructure or Delivery. Infrastructure
+implements inward-facing contracts. Delivery delegates business work to Application.
+Do not create interfaces or extra layers until a real use case needs them.
+
+Modules must not reach into another module's infrastructure, tables, models or
+controllers. Cross-module collaboration should use the owning module's explicit
+application contracts or published events. Avoid circular module dependencies.
+
+Shared code is capability-neutral code needed by multiple modules:
+app/Shared/Application is for genuinely shared application contracts/helpers;
+app/Shared/Infrastructure is for reusable technical adapters. Keep business rules
+inside their owning module, and avoid a generic Shared dumping ground or moving
+code there before reuse is demonstrated. Empty folders are intentional.
+
+Keep framework bootstrapping in bootstrap/, configuration in config/, route
+registration in routes/, and service-provider registration in bootstrap/providers.php.
+Keep migrations in database/migrations and tests in tests/Unit or tests/Feature
+(group by module when business tests are introduced). Existing health endpoints
+and request logging remain conventional cross-cutting Laravel infrastructure.
+The existing User model stays in app/Models until an issue requires a domain move.
+
+React continues to own the UI and will call the Laravel JSON API. Blade is only
+the SPA host; modules do not introduce server-rendered business interfaces or Inertia.
+These dependency rules are documented conventions, not an automated dependency
+checker. The architecture test proves module autoloading, while feature tests
+verify Laravel still boots and serves the application.
