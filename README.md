@@ -94,3 +94,17 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 ## License
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+
+## Health and logging
+
+- GET /health/live returns 200 with {"status":"ok"} without using PostgreSQL or Redis.
+- GET /health/ready probes the configured pgsql connection and default Redis connection.
+  It returns status (ok/unavailable) and checks.postgresql/checks.redis (ok/failed),
+  with HTTP 200 only when both dependencies respond, otherwise HTTP 503.
+- These routes do not start sessions. The existing Laravel /up endpoint remains available.
+- Each request receives a server-generated X-Request-ID response header. Application
+  logs include the same request_id context. Single/daily logs and the default stderr
+  formatter emit JSON. Readiness failures log only dependency states, never exception
+  messages, connection credentials, request bodies, headers, or personal data.
+- Check live services with curl http://localhost/health/live and
+  curl http://localhost/health/ready after starting Sail.
