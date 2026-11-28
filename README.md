@@ -1,3 +1,41 @@
+## Frontend development
+
+The React 19 + TypeScript application lives in resources/js. Laravel serves
+resources/views/app.blade.php at / as the HTML host; React owns the UI.
+Future backend communication will use the JSON API, without Inertia.
+No client router or domain features are included in this foundation.
+
+From Ubuntu WSL with Docker Desktop WSL integration enabled:
+
+~~~bash
+./vendor/bin/sail up -d
+./vendor/bin/sail npm ci
+./vendor/bin/sail npm run dev
+~~~
+
+Open the Laravel application URL (http://localhost with the default APP_PORT),
+not the Vite port. Sail already exposes Vite on port 5173. The Laravel Vite
+plugin detects Sail; @viteReactRefresh enables React Fast Refresh.
+
+To verify hot reload, edit the heading in resources/js/components/App.tsx
+while the page is open, confirm it updates without manually refreshing, then
+revert the temporary edit.
+
+~~~bash
+./vendor/bin/sail npm run typecheck
+./vendor/bin/sail npm run build
+./vendor/bin/sail composer test
+~~~
+
+The build first runs TypeScript in strict, no-emit mode, then Vite generates
+the production assets and manifest. Stop the dev server to check production
+assets through Laravel. The PHP shell test disables Vite asset resolution;
+the separate frontend build verifies the actual assets.
+
+Use npm ci inside Sail when switching from Windows Node: native frontend
+dependencies are platform-specific. Commit package-lock.json with dependency
+changes for reproducible installs. Keep the repository's ignore-scripts policy.
+
 <p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
 <p align="center">
