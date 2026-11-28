@@ -182,3 +182,28 @@ npm lockfiles, but never vendor/, node_modules/, public/build/ or .env files.
 When introducing the checks, targeted updates within existing dependency constraints
 cleared the advisories reported by Composer audit (including Laravel 13). Check
 ./vendor/bin/sail composer audit and ./vendor/bin/sail npm audit when changing dependencies.
+
+## Continuous integration
+
+[![CI](https://github.com/ChristosGiann/Travel-Booking-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/ChristosGiann/Travel-Booking-Platform/actions/workflows/ci.yml)
+
+The CI workflow runs on every pull request and push to main. The Quality and tests
+job uses Ubuntu 24.04, PHP 8.5, Node 24, PostgreSQL 18 and Redis 8. It installs locked
+dependencies, prepares a disposable testing database, runs migrations, checks PHP
+formatting and static analysis, checks TypeScript/ESLint/Prettier, builds production
+assets, and runs the Laravel test suite. Any failing command fails the job; no
+quality gate uses continue-on-error. The readiness integration test connects to
+real PostgreSQL and Redis, so service availability is tested rather than assumed.
+
+Locally, use the Sail commands in Code quality. Tests now require the PostgreSQL
+testing database initialized by Sail and a running Redis service. CI runs the
+same Composer/npm scripts directly on the runner with disposable service containers
+instead of building the full Sail image. Its database credential is public and
+valid only for the ephemeral CI container; no repository or deployment secrets
+are required. An application key is generated for each run.
+
+Only package download caches are restored (keyed by lockfiles); vendor and
+node_modules are installed fresh. Actions are pinned to commit SHAs. The workflow
+uses read-only repository permissions, has a 15-minute timeout, and cancels
+superseded runs on the same PR/ref. The Quality and tests status can be required
+in branch protection; this workflow does not modify repository protection settings.
