@@ -1,3 +1,5 @@
+For the verified editor and terminal workflow, see [VS Code and WSL development](docs/wsl-development.md).
+
 ## Frontend development
 
 The React 19 + TypeScript application lives in resources/js. Laravel serves
