@@ -152,3 +152,33 @@ the SPA host; modules do not introduce server-rendered business interfaces or In
 These dependency rules are documented conventions, not an automated dependency
 checker. The architecture test proves module autoloading, while feature tests
 verify Laravel still boots and serves the application.
+
+## Code quality
+
+Run from Ubuntu WSL with Sail running (PHP 8.5 and Node 24 in the current Sail image):
+
+~~~bash
+./vendor/bin/sail composer format          # Format PHP with the Laravel Pint preset
+./vendor/bin/sail composer format:check    # Check PHP formatting without changing files
+./vendor/bin/sail composer analyse         # Larastan/PHPStan level 5
+./vendor/bin/sail composer check           # Both PHP quality checks
+./vendor/bin/sail composer test
+./vendor/bin/sail npm run format           # Format frontend source and configuration
+./vendor/bin/sail npm run check            # TypeScript + ESLint + Prettier check
+./vendor/bin/sail npm run build
+~~~
+
+Individual frontend checks are npm run typecheck, npm run lint and npm run
+format:check; npm run lint:fix applies safe ESLint fixes. ESLint checks TypeScript,
+React Hooks, Fast Refresh boundaries and root JavaScript configuration. Prettier
+uses four spaces, single quotes and LF endings, consistent with .editorconfig.
+
+Static analysis covers app (including modules/shared code), bootstrap entry files,
+config, database, routes and tests. Level 5 is the initial practical baseline;
+there is no suppression baseline. PHPStan cache lives in ignored storage.
+Dependencies, built assets and .env secrets remain ignored. Commit Composer and
+npm lockfiles, but never vendor/, node_modules/, public/build/ or .env files.
+
+When introducing the checks, targeted updates within existing dependency constraints
+cleared the advisories reported by Composer audit (including Laravel 13). Check
+./vendor/bin/sail composer audit and ./vendor/bin/sail npm audit when changing dependencies.

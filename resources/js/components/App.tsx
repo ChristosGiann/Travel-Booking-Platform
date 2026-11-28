@@ -7,9 +7,7 @@ export default function App() {
                 </div>
             </header>
             <main className="mx-auto max-w-5xl px-6 py-16">
-                <h1 className="text-3xl font-semibold tracking-tight">
-                    Find your next stay
-                </h1>
+                <h1 className="text-3xl font-semibold tracking-tight">Find your next stay</h1>
                 <p className="mt-4 text-slate-600">
                     A new way to discover and book accommodation is coming soon.
                 </p>
