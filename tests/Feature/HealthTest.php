@@ -58,7 +58,12 @@ class HealthTest extends TestCase
 
     public function test_request_context_uses_a_fresh_server_generated_id(): void
     {
-        Log::spy();
+        $contexts = [];
+        Log::shouldReceive('withContext')->twice()->andReturnUsing(
+            function (array $context) use (&$contexts): void {
+                $contexts[] = $context;
+            },
+        );
 
         $first = $this->withHeader('X-Request-ID', 'untrusted-client-value')->getJson('/health/live');
         $second = $this->getJson('/health/live');
@@ -66,22 +71,25 @@ class HealthTest extends TestCase
 
         $this->assertMatchesRegularExpression('/^[0-9a-f-]{36}$/', $firstId);
         $this->assertNotSame($firstId, $second->headers->get('X-Request-ID'));
-        Log::shouldHaveReceived('withContext')->with(['request_id' => $firstId])->once();
+        $this->assertSame([
+            ['request_id' => $firstId],
+            ['request_id' => $second->headers->get('X-Request-ID')],
+        ], $contexts);
     }
 
     public function test_readiness_failure_logs_only_dependency_states(): void
     {
-        Log::spy();
+        Log::shouldReceive('withContext')->once();
         DB::shouldReceive('connection')->with('pgsql')
             ->andThrow(new RuntimeException('password=secret'));
         Redis::shouldReceive('connection')->andReturnSelf();
         Redis::shouldReceive('ping')->andReturn(false);
 
-        $this->getJson('/health/ready')->assertStatus(503);
-
-        Log::shouldHaveReceived('warning')->once()->with(
+        Log::shouldReceive('warning')->once()->with(
             'Application readiness check failed.',
             ['checks' => ['postgresql' => 'failed', 'redis' => 'failed']],
         );
+
+        $this->getJson('/health/ready')->assertStatus(503);
     }
 }
