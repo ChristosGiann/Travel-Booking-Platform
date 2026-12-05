@@ -22,7 +22,8 @@ rate limiting 429. Passwords require 12 characters and at most 72 bytes for bcry
 Emails are normalized to lowercase. Public registration cannot set privileges.
 
 All authentication routes use Laravel's web/session/CSRF middleware despite their
-/api prefix. Sanctum authenticates the web session; bearer token fallback is
+/api prefix. Sanctum supplies the SPA cookie flow; protected session routes use web authentication
+and Laravel's auth.session middleware. Bearer token fallback is
 disabled and no personal-access-token endpoints/tables are introduced.
 statefulApi is enabled for later API routes. The existing User model remains in
 app/Models; Identity delivery classes own validation/resources/controllers.
@@ -35,9 +36,36 @@ origins/stateful domains and credentialed CORS; no wildcard policy is provided.
 
 Login is limited by normalized email/IP (5 per minute) and IP (30 per minute);
 registration is limited to 10 per minute per IP. Error messages for unknown users
-and incorrect passwords are identical. Frontend screens and password recovery
-are separate issues.
+and incorrect passwords are identical. Frontend screens remain a separate issue.
 
 Tests use PostgreSQL and exercise real CSRF token validation, encrypted cookie
 transport, safe resources, password hashing, session rotation/logout, invalid
 inputs, guest protection, injection attempts and throttling.
+
+## Password recovery
+
+POST /api/forgot-password accepts email and returns the same 200 message for known,
+unknown and broker-throttled addresses. Both recovery endpoints share an IP limit
+of 5 requests per minute (429). The broker allows one email per account per 60 seconds.
+
+POST /api/reset-password accepts email, token, password and password_confirmation.
+It returns 200 on success or 422 for invalid, expired or consumed tokens. Password
+rules match registration. Tokens are hashed in PostgreSQL, expire after 60 minutes
+and are deleted after use. Passwords are hashed and remember tokens rotate.
+Login/registration snapshot the password hash; auth.session rejects old sessions
+after a reset, including other browsers. Reset invalidates the requesting session
+and does not sign the user in.
+
+Notifications explicitly use SMTP, never log or log-fallback delivery. Configure
+MAIL_HOST=mailpit, MAIL_PORT=1025 locally (README); configure authenticated SMTP
+and HTTPS APP_URL in production. Delivery is synchronous. Protect Mailpit access:
+development reset links are sensitive. Never paste tokens into logs or reports.
+
+Links use trusted APP_URL, with reset_token and email query parameters. No React
+reset form is included yet: the shell does not consume these parameters. Until UI
+work is implemented, use the token from Mailpit in a CSRF-protected POST to the reset
+endpoint. Future UI must promptly remove sensitive query parameters.
+
+Tests fake notifications and cover hashed token storage, generic responses,
+throttling, single use, expiry, wrong-account tokens, weak-password validation,
+remember-token rotation and stale-session rejection.
