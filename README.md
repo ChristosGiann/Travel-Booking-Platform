@@ -4,11 +4,10 @@
 
 An accommodation-booking platform built as a modular Laravel monolith with a
 React SPA and a REST/JSON API boundary. The intended product enables people to
-discover and book accommodation. This repository is currently at **Stage 0:
-Foundation**; the booking MVP is not implemented yet.
+discover and book accommodation. This repository is currently entering **Stage 1: Identity and Catalogue**; the booking MVP is not implemented yet.
 
 Implemented: React placeholder shell, health endpoints, request logging,
-module structure, quality tooling and CI. Authentication, catalogue, search,
+module structure, quality tooling and CI. The session authentication API is implemented; catalogue, search,
 availability, booking and payment workflows are future work, not working features.
 See the [issue tracker](https://github.com/ChristosGiann/Travel-Booking-Platform/issues)
 for agreed scope rather than assuming functionality from the planned product.
@@ -230,7 +229,8 @@ and rebuild. Do not use `down -v` or `migrate:fresh` on data you intend to keep.
 ## Architecture and conventions
 
 The architecture is **React SPA → Laravel REST/JSON API**, implemented as one
-modular monolith. There is no Inertia, client-side router or business API yet.
+modular monolith. There is no Inertia or client-side router. The first-party session authentication
+API is documented in [authentication](docs/authentication.md).
 The `/` route returns resources/views/app.blade.php, which only provides the
 HTML bootstrap and React mount point. React owns the UI in resources/js.
 
