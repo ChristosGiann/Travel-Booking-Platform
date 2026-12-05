@@ -33,7 +33,7 @@ class CsrfTest extends TestCase
 
     public function test_mutations_reject_missing_or_invalid_csrf_even_without_origin_header(): void
     {
-        foreach (['/api/register', '/api/login', '/api/logout'] as $url) {
+        foreach (['/api/register', '/api/login', '/api/logout', '/api/forgot-password', '/api/reset-password'] as $url) {
             $this->postJson($url)->assertStatus(419);
             $this->withSession(['_token' => 'expected'])->postJson($url, [], ['X-CSRF-TOKEN' => 'incorrect'])->assertStatus(419);
         }

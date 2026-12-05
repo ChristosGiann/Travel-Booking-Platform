@@ -19,6 +19,7 @@ class SessionController extends Controller
         $user = User::create($request->safe()->only(['name', 'email', 'password']));
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
+        $request->session()->put('password_hash_web', $request->user('web')->getAuthPassword());
 
         return (new UserResource($user))->response()->setStatusCode(201);
     }
@@ -30,6 +31,7 @@ class SessionController extends Controller
         }
 
         $request->session()->regenerate();
+        $request->session()->put('password_hash_web', $request->user('web')->getAuthPassword());
 
         return new UserResource($request->user('web'));
     }
