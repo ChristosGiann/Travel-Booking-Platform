@@ -3,6 +3,7 @@
 namespace App\Modules\Catalog\Domain;
 
 use App\Modules\Inventory\Domain\InventoryDay;
+use App\Modules\Pricing\Domain\RatePlan;
 use Database\Factories\RoomTypeFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -40,6 +41,12 @@ class RoomType extends Model
     public function inventoryDays(): HasMany
     {
         return $this->hasMany(InventoryDay::class);
+    }
+
+    /** @return HasMany<RatePlan, $this> */
+    public function ratePlans(): HasMany
+    {
+        return $this->hasMany(RatePlan::class);
     }
 
     public function getRouteKeyName(): string
