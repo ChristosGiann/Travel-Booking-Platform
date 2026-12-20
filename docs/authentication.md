@@ -36,7 +36,7 @@ origins/stateful domains and credentialed CORS; no wildcard policy is provided.
 
 Login is limited by normalized email/IP (5 per minute) and IP (30 per minute);
 registration is limited to 10 per minute per IP. Error messages for unknown users
-and incorrect passwords are identical. Frontend screens remain a separate issue.
+and incorrect passwords are identical. The React account screen handles registration, sign-in and sign-out.
 
 Tests use PostgreSQL and exercise real CSRF token validation, encrypted cookie
 transport, safe resources, password hashing, session rotation/logout, invalid
@@ -69,3 +69,12 @@ endpoint. Future UI must promptly remove sensitive query parameters.
 Tests fake notifications and cover hashed token storage, generic responses,
 throttling, single use, expiry, wrong-account tokens, weak-password validation,
 remember-token rotation and stale-session rejection.
+
+## Browser verification
+
+Open the Laravel-served SPA from APP_URL (rather than the Vite asset server).
+Create an account, reload and verify that the account name is still visible.
+Sign out, try a wrong password and confirm a validation message, then sign in
+with the correct password. Try a duplicate email in the registration form.
+Inspect Network to confirm the CSRF-cookie request precedes each mutation and
+that /api/me returns 401 when signed out. The session remains server-authoritative.
