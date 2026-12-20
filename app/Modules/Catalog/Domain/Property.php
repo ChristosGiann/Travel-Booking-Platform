@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 #[Fillable(['name', 'slug', 'description', 'address', 'city', 'country_code', 'latitude', 'longitude', 'status', 'timezone', 'check_in_time', 'check_out_time'])]
 #[UseFactory(PropertyFactory::class)]
@@ -59,6 +60,12 @@ class Property extends Model
     public function images(): HasMany
     {
         return $this->hasMany(PropertyImage::class)->orderBy('position');
+    }
+
+    /** @return HasOne<PropertyImage, $this> */
+    public function coverImage(): HasOne
+    {
+        return $this->hasOne(PropertyImage::class)->ofMany('position', 'min');
     }
 
     public function getRouteKeyName(): string

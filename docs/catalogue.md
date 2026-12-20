@@ -37,3 +37,9 @@ References are lowercase raster filenames and resolve only under /catalogue-imag
 An operator may supply approved static assets in public/catalogue-images; the API
 does not upload or move files. Public serializers expose display URLs, alternative
 text and order. The first entry is the cover image.
+
+Guests can fetch GET /api/properties?page=1 (12 per page, sorted by name and ID)
+and GET /api/properties/{slug}. Active is the only public status for properties
+and room types. Missing, draft and archived property slugs return 404. The
+public API returns city/country and descriptive data. Street address, coordinates,
+internal IDs, manager associations and inventory counts are management data.
