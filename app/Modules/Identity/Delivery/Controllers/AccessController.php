@@ -14,8 +14,9 @@ use Illuminate\Validation\ValidationException;
 
 class AccessController
 {
-    public function role(Request $request, User $user): Response
+    public function role(Request $request, string $user): Response
     {
+        $user = User::query()->findOrFail($user);
         Gate::authorize('change-user-role', $user);
         $data = $request->validate(['role' => ['required', Rule::enum(Role::class)]]);
         DB::transaction(function () use ($user, $data): void {
@@ -30,9 +31,11 @@ class AccessController
         return response()->noContent();
     }
 
-    public function assign(Property $property, User $user): Response
+    public function assign(string $property, string $user): Response
     {
-        Gate::authorize('assignManagers', $property);
+        Gate::authorize('assignManagers', Property::class);
+        $property = Property::query()->where('slug', $property)->firstOrFail();
+        $user = User::query()->findOrFail($user);
         DB::transaction(function () use ($property, $user): void {
             $target = User::query()->lockForUpdate()->findOrFail($user->getKey());
             if ($target->role !== Role::Manager) {
@@ -44,9 +47,11 @@ class AccessController
         return response()->noContent();
     }
 
-    public function revoke(Property $property, User $user): Response
+    public function revoke(string $property, string $user): Response
     {
-        Gate::authorize('assignManagers', $property);
+        Gate::authorize('assignManagers', Property::class);
+        $property = Property::query()->where('slug', $property)->firstOrFail();
+        $user = User::query()->findOrFail($user);
         $property->managers()->detach($user->id);
 
         return response()->noContent();

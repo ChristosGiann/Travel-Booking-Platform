@@ -24,6 +24,7 @@ class PropertyAccessTest extends TestCase
         $this->putJson($path)->assertUnauthorized();
         $this->actingAs($customer)->putJson($path)->assertForbidden();
         $this->actingAs($manager)->putJson($path)->assertForbidden();
+        $this->putJson("/api/admin/properties/missing/managers/{$manager->id}")->assertForbidden();
         $this->putJson("/api/admin/users/{$manager->id}/role", ['role' => Role::Admin->value])->assertForbidden();
         $this->actingAs($admin)->putJson($path)->assertNoContent();
         $this->putJson($path)->assertNoContent();
