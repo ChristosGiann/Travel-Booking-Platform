@@ -2,10 +2,14 @@
 
 use App\Modules\Catalog\Delivery\Controllers\MetadataController;
 use App\Modules\Catalog\Delivery\Controllers\PropertyController;
+use App\Modules\Catalog\Delivery\Controllers\PublicCatalogueController;
 use App\Modules\Catalog\Delivery\Controllers\RoomTypeController;
 use App\Modules\Catalog\Domain\Property;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
+
+Route::get('/api/properties', [PublicCatalogueController::class, 'index']);
+Route::get('/api/properties/{slug}', [PublicCatalogueController::class, 'show']);
 
 Route::prefix('api/manager')->middleware(['auth:sanctum', AuthenticateSession::class])->group(function (): void {
     Route::get('/amenities', [MetadataController::class, 'amenities'])->can('viewAny', Property::class);
