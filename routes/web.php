@@ -6,6 +6,9 @@ Route::get('/', function () {
     return view('app');
 });
 
+Route::view('/account', 'app');
+Route::view('/properties/{slug}', 'app');
+
 require __DIR__.'/auth.php';
 
 require __DIR__.'/management.php';

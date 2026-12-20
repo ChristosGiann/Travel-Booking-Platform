@@ -43,3 +43,9 @@ and GET /api/properties/{slug}. Active is the only public status for properties
 and room types. Missing, draft and archived property slugs return 404. The
 public API returns city/country and descriptive data. Street address, coordinates,
 internal IDs, manager associations and inventory counts are management data.
+
+The React catalogue is at / and pages through this API. Each card links to
+/properties/{slug}; paste that URL into a new tab to check a direct visit.
+Test with active and draft fixtures, confirm the draft is absent from the list,
+and confirm both its direct link and an unknown slug show the not-found view.
+Use the browser back button and a narrow viewport to check navigation and layout.
