@@ -25,3 +25,15 @@ For disposable development data, run:
 `./vendor/bin/sail artisan db:seed --class=CatalogSeeder`.
 This optional seeder creates a draft property with two room types; repeated runs
 add new examples. It does not create user accounts or grant access.
+
+Amenities are an operator-maintained shared vocabulary with unique category/name
+pairs. Managers can discover IDs at GET /api/manager/amenities and replace an
+assigned property's or room type's links using PUT on its /amenities path with
+amenity_ids. An empty list clears links.
+
+PUT on a property's /images path replaces its ordered display metadata. Send
+images with reference and alt_text fields. The array order determines position.
+References are lowercase raster filenames and resolve only under /catalogue-images.
+An operator may supply approved static assets in public/catalogue-images; the API
+does not upload or move files. Public serializers expose display URLs, alternative
+text and order. The first entry is the cover image.

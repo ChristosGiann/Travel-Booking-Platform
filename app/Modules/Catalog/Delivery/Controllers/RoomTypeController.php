@@ -31,7 +31,7 @@ class RoomTypeController
 
     public function show(Property $property, RoomType $roomType): RoomTypeResource
     {
-        return RoomTypeResource::make($roomType);
+        return RoomTypeResource::make($roomType->load('amenities'));
     }
 
     public function update(RoomTypeRequest $request, Property $property, RoomType $roomType): RoomTypeResource

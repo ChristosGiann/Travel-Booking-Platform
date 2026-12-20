@@ -49,6 +49,18 @@ class Property extends Model
         };
     }
 
+    /** @return BelongsToMany<Amenity, $this> */
+    public function amenities(): BelongsToMany
+    {
+        return $this->belongsToMany(Amenity::class, 'property_amenities')->orderBy('category')->orderBy('name');
+    }
+
+    /** @return HasMany<PropertyImage, $this> */
+    public function images(): HasMany
+    {
+        return $this->hasMany(PropertyImage::class)->orderBy('position');
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';
