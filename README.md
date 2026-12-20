@@ -4,10 +4,12 @@
 
 An accommodation-booking platform built as a modular Laravel monolith with a
 React SPA and a REST/JSON API boundary. The intended product enables people to
-discover and book accommodation. This repository is currently entering **Stage 1: Identity and Catalogue**; the booking MVP is not implemented yet.
+discover and book accommodation. The current implementation covers **Stage 1: Identity and Catalogue**.
 
-Implemented: React placeholder shell, health endpoints, request logging,
-module structure, quality tooling and CI. Session authentication, password recovery and catalogue models are implemented.\nPublic catalogue APIs, search, availability, booking and payment workflows remain future work.
+The React SPA offers a public property catalogue at / and customer account screens
+at /account. Laravel provides session authentication, password recovery, public
+catalogue and manager APIs, health endpoints, request logging and quality tooling.
+Date-based search, availability, booking and payments remain future work.
 See the [issue tracker](https://github.com/ChristosGiann/Travel-Booking-Platform/issues)
 for agreed scope rather than assuming functionality from the planned product.
 

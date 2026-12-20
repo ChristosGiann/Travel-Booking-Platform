@@ -72,7 +72,7 @@ remember-token rotation and stale-session rejection.
 
 ## Browser verification
 
-Open the Laravel-served SPA from APP_URL (rather than the Vite asset server).
+Open /account in the Laravel-served SPA at APP_URL (rather than the Vite asset server).
 Create an account, reload and verify that the account name is still visible.
 Sign out, try a wrong password and confirm a validation message, then sign in
 with the correct password. Try a duplicate email in the registration form.
