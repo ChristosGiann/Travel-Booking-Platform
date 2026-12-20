@@ -2,11 +2,16 @@
 
 namespace App\Modules\Catalog\Domain;
 
+use App\Models\User;
+use App\Modules\Identity\Domain\Role;
 use Database\Factories\PropertyFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 #[Fillable(['name', 'slug', 'description', 'address', 'city', 'country_code', 'latitude', 'longitude', 'status', 'timezone', 'check_in_time', 'check_out_time'])]
@@ -25,6 +30,23 @@ class Property extends Model
     public function roomTypes(): HasMany
     {
         return $this->hasMany(RoomType::class);
+    }
+
+    /** @return BelongsToMany<User, $this> */
+    public function managers(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'property_managers');
+    }
+
+    /** @param Builder<Property> $query */
+    #[Scope]
+    protected function manageableBy(Builder $query, User $user): void
+    {
+        match ($user->role) {
+            Role::Admin => $query,
+            Role::Manager => $query->whereHas('managers', fn (Builder $managers) => $managers->whereKey($user->id)),
+            Role::Customer => $query->whereRaw('1 = 0'),
+        };
     }
 
     public function getRouteKeyName(): string
