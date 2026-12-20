@@ -15,3 +15,10 @@ or PATCH one at /api/manager/properties/{slug}. Manager creation assigns the
 creator in the same transaction. The index is paginated. To retire a property,
 PATCH its status to archived. Coordinates must remain a valid pair, and times
 in write requests use HH:mm in the property's timezone.
+
+Room types use GET/POST /api/manager/properties/{propertySlug}/room-types and
+GET/PATCH on that path with /{roomTypeSlug}. Slugs are scoped to their property,
+so clients always supply the parent slug. The parent policy covers every action.
+The API rejects IDs in write payloads. Create requests require base and maximum
+occupancy and adult/child limits; existing records can retain two null guest limits
+until both are set. No slot or date allocation is attached to total_inventory.

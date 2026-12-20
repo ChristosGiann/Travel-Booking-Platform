@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
-#[Fillable(['property_id', 'name', 'slug', 'description', 'max_occupancy', 'base_occupancy', 'total_inventory', 'status'])]
+#[Fillable(['property_id', 'name', 'slug', 'description', 'max_occupancy', 'base_occupancy', 'max_adults', 'max_children', 'total_inventory', 'status'])]
 #[UseFactory(RoomTypeFactory::class)]
 class RoomType extends Model
 {
@@ -18,7 +18,7 @@ class RoomType extends Model
 
     protected function casts(): array
     {
-        return ['status' => CatalogStatus::class, 'max_occupancy' => 'integer', 'base_occupancy' => 'integer', 'total_inventory' => 'integer'];
+        return ['status' => CatalogStatus::class, 'max_occupancy' => 'integer', 'base_occupancy' => 'integer', 'max_adults' => 'integer', 'max_children' => 'integer', 'total_inventory' => 'integer'];
     }
 
     /** @return BelongsTo<Property, $this> */
