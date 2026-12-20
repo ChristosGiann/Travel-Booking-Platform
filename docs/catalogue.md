@@ -16,10 +16,11 @@ Timezone is an IANA name (UTC default); future write APIs must validate it.
 Optional check-in/out times are local wall-clock times in that timezone, not dates.
 
 Room types have positive base occupancy and a maximum at least as large as base.
-total_inventory is a nonnegative catalogue count, not per-date availability.
+total_inventory is a nonnegative catalogue count. [Daily inventory](inventory.md)
+tracks capacity for each calendar date independently.
 PostgreSQL constraints enforce these quantities, statuses, slugs and relationships.
 Deleting a property with room types is restricted to prevent accidental data loss;
-archiving is available. This introduces no rate, booking or daily inventory tables.
+archiving is available.
 
 For disposable development data, run:
 `./vendor/bin/sail artisan db:seed --class=CatalogSeeder`.
