@@ -7,8 +7,7 @@ React SPA and a REST/JSON API boundary. The intended product enables people to
 discover and book accommodation. This repository is currently entering **Stage 1: Identity and Catalogue**; the booking MVP is not implemented yet.
 
 Implemented: React placeholder shell, health endpoints, request logging,
-module structure, quality tooling and CI. The session authentication API is implemented; catalogue, search,
-availability, booking and payment workflows are future work, not working features.
+module structure, quality tooling and CI. Session authentication, password recovery and catalogue models are implemented.\nPublic catalogue APIs, search, availability, booking and payment workflows remain future work.
 See the [issue tracker](https://github.com/ChristosGiann/Travel-Booking-Platform/issues)
 for agreed scope rather than assuming functionality from the planned product.
 
@@ -341,3 +340,5 @@ fontaine warning does not fail the frontend build; font downloads need network a
 The editor workflow was verified on 2026-11-28. Fresh-clone setup verification is
 recorded in [setup verification](docs/setup-verification.md), including any
 isolation overrides and the checks actually executed.
+
+Catalogue model conventions: [Catalogue foundations](docs/catalogue.md).
