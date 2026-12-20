@@ -40,7 +40,7 @@ class PropertyController
 
     public function show(Property $property): PropertyResource
     {
-        return PropertyResource::make($property);
+        return PropertyResource::make($property->load(['amenities', 'images']));
     }
 
     public function update(PropertyRequest $request, Property $property): PropertyResource

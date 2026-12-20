@@ -11,9 +11,12 @@ class PropertyResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return $this->resource->only([
+        return [...$this->resource->only([
             'slug', 'name', 'description', 'address', 'city', 'country_code', 'latitude',
             'longitude', 'status', 'timezone', 'check_in_time', 'check_out_time',
-        ]);
+        ]),
+            'amenity_ids' => $this->whenLoaded('amenities', fn () => $this->amenities->modelKeys()),
+            'images' => PropertyImageResource::collection($this->whenLoaded('images')),
+        ];
     }
 }

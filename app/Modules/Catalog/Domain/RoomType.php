@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable(['property_id', 'name', 'slug', 'description', 'max_occupancy', 'base_occupancy', 'max_adults', 'max_children', 'total_inventory', 'status'])]
 #[UseFactory(RoomTypeFactory::class)]
@@ -25,6 +26,12 @@ class RoomType extends Model
     public function property(): BelongsTo
     {
         return $this->belongsTo(Property::class);
+    }
+
+    /** @return BelongsToMany<Amenity, $this> */
+    public function amenities(): BelongsToMany
+    {
+        return $this->belongsToMany(Amenity::class, 'room_type_amenities')->orderBy('category')->orderBy('name');
     }
 
     public function getRouteKeyName(): string

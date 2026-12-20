@@ -11,9 +11,11 @@ class RoomTypeResource extends JsonResource
 {
     public function toArray(Request $request): array
     {
-        return $this->resource->only([
+        return [...$this->resource->only([
             'slug', 'name', 'description', 'status', 'max_occupancy', 'base_occupancy',
             'max_adults', 'max_children', 'total_inventory',
-        ]);
+        ]),
+            'amenity_ids' => $this->whenLoaded('amenities', fn () => $this->amenities->modelKeys()),
+        ];
     }
 }
