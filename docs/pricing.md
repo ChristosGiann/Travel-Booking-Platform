@@ -22,3 +22,9 @@ entries with defined minor units. Update the database constraint in a new
 migration when the supported list changes. This constraint does not describe
 payment processor support. Foreign keys restrict removal of owning records
 while their rate records exist.
+
+Management uses GET/POST on /api/manager/properties/{property}/room-types/{roomType}/rate-plans
+and GET/PATCH with /{ratePlan} appended. Property and room type use slugs; rate
+plans use their IDs scoped under the room type. Archive a plan via its status to
+disable it while preserving its record. Archived plans remain visible to
+authorized managers. Restoring is explicit via the status field.
