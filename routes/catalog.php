@@ -6,6 +6,7 @@ use App\Modules\Catalog\Delivery\Controllers\PublicCatalogueController;
 use App\Modules\Catalog\Delivery\Controllers\RoomTypeController;
 use App\Modules\Catalog\Domain\Property;
 use App\Modules\Inventory\Delivery\InventoryCalendarController;
+use App\Modules\Pricing\Delivery\RateCalendarController;
 use App\Modules\Pricing\Delivery\RatePlanController;
 use Illuminate\Support\Facades\Route;
 use Laravel\Sanctum\Http\Middleware\AuthenticateSession;
@@ -34,6 +35,8 @@ Route::prefix('api/manager')->middleware(['auth:sanctum', AuthenticateSession::c
             Route::post('/', [RatePlanController::class, 'store'])->can('update', 'property');
             Route::get('/{ratePlan}', [RatePlanController::class, 'show'])->whereNumber('ratePlan')->can('view', 'property');
             Route::patch('/{ratePlan}', [RatePlanController::class, 'update'])->whereNumber('ratePlan')->can('update', 'property');
+            Route::get('/{ratePlan}/rates', [RateCalendarController::class, 'index'])->whereNumber('ratePlan')->can('view', 'property');
+            Route::put('/{ratePlan}/rates', [RateCalendarController::class, 'update'])->whereNumber('ratePlan')->can('update', 'property');
         });
     });
 });
