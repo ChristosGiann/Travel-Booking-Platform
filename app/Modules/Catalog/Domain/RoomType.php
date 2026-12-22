@@ -13,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** @property CatalogStatus $status */
 #[Fillable(['property_id', 'name', 'slug', 'description', 'max_occupancy', 'base_occupancy', 'max_adults', 'max_children', 'total_inventory', 'status'])]
 #[UseFactory(RoomTypeFactory::class)]
 class RoomType extends Model

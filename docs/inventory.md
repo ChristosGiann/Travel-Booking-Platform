@@ -17,3 +17,11 @@ is closed to sale regardless of that number. Redis is not an inventory store.
 The room/date uniqueness constraint supports deterministic upserts. Removing a
 room type with daily inventory is restricted so inventory is not silently lost.
 No holds lifecycle, sellability endpoint, or optimistic-lock field is introduced.
+
+Managers use GET and PUT on /api/manager/properties/{property}/room-types/{roomType}/inventory.
+GET takes inclusive from/to dates (up to 366 days) and returns only existing
+rows in date order. Missing dates are unsellable. PUT accepts up to 366 unique
+days, each with stay_date, total_quantity and closed. Draft and active rooms can
+be maintained; archived rooms return 409. Submitted dates are handled in order
+under a room lock and existing day row locks in a PostgreSQL transaction.
+An allocation conflict returns 422 and rolls back every change in the request.
