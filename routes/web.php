@@ -6,6 +6,7 @@ Route::get('/', function () {
     return view('app');
 });
 
+Route::view('/manager/calendar', 'app');
 Route::view('/account', 'app');
 Route::view('/properties/{slug}', 'app');
 

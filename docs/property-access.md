@@ -22,3 +22,5 @@ so clients always supply the parent slug. The parent policy covers every action.
 The API rejects IDs in write payloads. Create requests require base and maximum
 occupancy and adult/child limits; existing records can retain two null guest limits
 until both are set. No slot or date allocation is attached to total_inventory.
+
+Managers can open the [manager calendar](manager-calendar.md) from Account.

@@ -19,7 +19,11 @@ export async function jsonRequest<T>(url: string, init?: RequestInit): Promise<T
     return (await response.json()) as T;
 }
 
-export async function postWithCsrf<T>(url: string, payload: Record<string, string> = {}) {
+export function postWithCsrf<T>(url: string, payload: Record<string, string> = {}) {
+    return sendWithCsrf<T>(url, 'POST', JSON.stringify(payload));
+}
+
+export async function sendWithCsrf<T>(url: string, method: 'PUT' | 'POST', body: string) {
     const response = await fetch('/sanctum/csrf-cookie', {
         headers: { Accept: 'application/json' },
         credentials: 'same-origin',
@@ -30,11 +34,11 @@ export async function postWithCsrf<T>(url: string, payload: Record<string, strin
     if (!cookie) throw new ApiError(419);
 
     return jsonRequest<T>(url, {
-        method: 'POST',
+        method,
         headers: {
             'Content-Type': 'application/json',
             'X-XSRF-TOKEN': decodeURIComponent(cookie.slice('XSRF-TOKEN='.length)),
         },
-        body: JSON.stringify(payload),
+        body,
     });
 }

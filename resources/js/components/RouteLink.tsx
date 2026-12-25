@@ -9,6 +9,7 @@ export default function RouteLink({ href, ...props }: Props) {
             href={href}
             onClick={(event) => {
                 if (
+                    window.location.pathname === '/manager/calendar' ||
                     event.button !== 0 ||
                     event.metaKey ||
                     event.ctrlKey ||
