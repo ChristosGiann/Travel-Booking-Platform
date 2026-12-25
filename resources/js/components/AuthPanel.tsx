@@ -1,7 +1,7 @@
 import { useEffect, useState, type FormEvent } from 'react';
 import { ApiError, jsonRequest, postWithCsrf } from '../api';
 
-type User = { id: number; name: string; email: string };
+type User = { can_manage?: boolean; id: number; name: string; email: string };
 type Session = { state: 'loading' | 'guest' | 'error' } | { state: 'signed-in'; user: User };
 
 const button =
@@ -147,6 +147,14 @@ export default function AuthPanel() {
                     <p role="status" className="break-words">
                         Signed in as <strong>{session.user.name}</strong> ({session.user.email}).
                     </p>
+                    {session.user.can_manage && (
+                        <a
+                            className="block font-semibold text-teal-900 underline underline-offset-4"
+                            href="/manager/calendar"
+                        >
+                            Manager calendar
+                        </a>
+                    )}
                     <button className={button} disabled={busy} onClick={() => void logout()}>
                         {busy ? 'Signing out…' : 'Sign out'}
                     </button>

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import ManagerCalendar from './ManagerCalendar';
 import AuthPanel from './AuthPanel';
 import { PropertyDetail, PropertyList, PropertyNotFound } from './Catalogue';
 import RouteLink from './RouteLink';
@@ -67,7 +68,9 @@ export default function App() {
                 tabIndex={-1}
                 className="mx-auto max-w-6xl px-5 py-8 focus:outline-none sm:px-8 sm:py-12"
             >
-                {account ? (
+                {url.pathname === '/manager/calendar' ? (
+                    <ManagerCalendar />
+                ) : account ? (
                     <>
                         <h1 className="mb-6 text-3xl font-semibold tracking-tight">Account</h1>
                         <AuthPanel />
